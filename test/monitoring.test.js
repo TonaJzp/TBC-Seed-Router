@@ -389,6 +389,25 @@ test('a banner name differing only in spaces is the same name; other changes are
   assert.deepEqual(renamed.list.map((d) => d.kind), ['Nombre de banner distinto']);
 });
 
+// 2026-11-26: godfat's page started marking each banner [P] Platinum, [L] Legend or
+// [G] gacha; its open data did not change.
+test("godfat's [P]/[L]/[G] mark before a banner name is not a different name", () => {
+  const data = {
+    events: [
+      dataBanner('2026-11-27_1067', '2026-11-27', '2026-12-04', 'Akane Tounji added!'),
+      dataBanner('2026-11-27_1087', '2026-11-27', '2026-12-04', 'PLATINUM CAPSULES!'),
+      dataBanner('2026-10-16_1072', '2026-10-16', '2030-01-01', 'Legend Capsules!'),
+    ],
+  };
+  const web = (names) => data.events.map((e, i) => webBanner(e.id, e.start, e.end, names[i]));
+  const marked = new Differences();
+  compareList(marked, data, web(['[G] Akane Tounji added!', '[P] PLATINUM CAPSULES!', '[L] Legend Capsules!']), '2026-11-30');
+  assert.deepEqual(marked.list, []);
+  const renamed = new Differences();
+  compareList(renamed, data, web(['[G] Other name', '[P] PLATINUM CAPSULES!', 'Legend Capsules! [L]']), '2026-11-30');
+  assert.deepEqual(renamed.list.map((d) => [d.kind, d.count]), [['Nombre de banner distinto', 2]]);
+});
+
 test('a pending banner keeps the day it was first seen, from one check to the next', () => {
   const komori = { id: '2026-10-20_1004', name: 'Komori', start: '2026-10-20', end: '2026-10-27' };
   const lunos = { id: '2026-10-20_1070', name: 'Lunos', start: '2026-10-20', end: '2026-10-27' };
