@@ -408,6 +408,25 @@ test("godfat's [P]/[L]/[G] mark before a banner name is not a different name", (
   assert.deepEqual(renamed.list.map((d) => [d.kind, d.count]), [['Nombre de banner distinto', 2]]);
 });
 
+// 2026-12-01: godfat's open data gave each gacha a series name (gacha.N.name)
+// and the page shows it before the banner's own: "[P] Platinum Capsules - ...".
+test("godfat's series name before a banner name is not a different name", () => {
+  const data = {
+    events: [
+      dataBanner('2026-11-30_1021', '2026-11-30', '2026-12-04', 'Raclesa added! Cosmic cuties!'),
+      dataBanner('2026-11-27_1087', '2026-11-27', '2026-12-04', 'PLATINUM CAPSULES!'),
+      dataBanner('2026-11-27_1067', '2026-11-27', '2026-12-04', 'Akane Tounji added!'),
+    ],
+  };
+  const web = (names) => data.events.map((e, i) => webBanner(e.id, e.start, e.end, names[i]));
+  const prefixed = new Differences();
+  compareList(prefixed, data, web(['Galaxy Gals - Raclesa added! Cosmic cuties!', '[P] Platinum Capsules - PLATINUM CAPSULES!', 'Akane Tounji added!']), '2026-11-30');
+  assert.deepEqual(prefixed.list, []);
+  const renamed = new Differences();
+  compareList(renamed, data, web(['Galaxy Gals - Other name', 'Platinum Capsules PLATINUM CAPSULES!', '[G] Akane Tounji added! - Extra']), '2026-11-30');
+  assert.deepEqual(renamed.list.map((d) => [d.kind, d.count]), [['Nombre de banner distinto', 3]]);
+});
+
 test('a pending banner keeps the day it was first seen, from one check to the next', () => {
   const komori = { id: '2026-10-20_1004', name: 'Komori', start: '2026-10-20', end: '2026-10-27' };
   const lunos = { id: '2026-10-20_1070', name: 'Lunos', start: '2026-10-20', end: '2026-10-27' };
