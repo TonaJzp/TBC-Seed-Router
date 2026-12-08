@@ -427,6 +427,27 @@ test("godfat's series name before a banner name is not a different name", () => 
   assert.deepEqual(renamed.list.map((d) => [d.kind, d.count]), [['Nombre de banner distinto', 3]]);
 });
 
+// 2026-12-08: the page leaves out the tail the open data adds to some names
+// ("Tap banner for info!", "★ With Increasing Capsules!").
+test("godfat's page dropping the tail of a banner name is not a different name", () => {
+  const data = {
+    events: [
+      dataBanner('2026-12-09_452', '2026-12-09', '2026-12-16', 'Floating has no hope against the AIR BUSTERS! Tap banner for info!'),
+      dataBanner('2026-12-11_772', '2026-12-11', '2026-12-18', 'Capsules featuring Colossus Slayer units!  With Increasing Capsules!'),
+    ],
+  };
+  const web = (names) => data.events.map((e, i) => webBanner(e.id, e.start, e.end, names[i]));
+  const shortened = new Differences();
+  compareList(shortened, data, web([
+    '[S] AIR BUSTERS - Floating has no hope against the AIR BUSTERS!',
+    '[S] Colossus Busters - Capsules featuring Colossus Slayer units!',
+  ]), '2026-12-08');
+  assert.deepEqual(shortened.list, []);
+  const renamed = new Differences();
+  compareList(renamed, data, web(['[S] AIR BUSTERS - Floating', '[S] Colossus Busters - Capsules featuring Colossus Slayer units! Extra']), '2026-12-08');
+  assert.deepEqual(renamed.list.map((d) => [d.kind, d.count]), [['Nombre de banner distinto', 2]]);
+});
+
 test('a pending banner keeps the day it was first seen, from one check to the next', () => {
   const komori = { id: '2026-10-20_1004', name: 'Komori', start: '2026-10-20', end: '2026-10-27' };
   const lunos = { id: '2026-10-20_1070', name: 'Lunos', start: '2026-10-20', end: '2026-10-27' };

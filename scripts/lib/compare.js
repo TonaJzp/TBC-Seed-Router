@@ -47,7 +47,13 @@ function compareList(diff, data, webEvents, today) {
   // Since 2026-12-01 the open data names each gacha's series (gacha.N.name)
   // and the page shows it first, "Galaxy Gals - <banner name>"; ours keeps
   // only the banner's own name.
-  const sameName = (data, web) => web === data || web.endsWith(` - ${data}`);
+  // Since 2026-12-08 the page also leaves out the tail the open data adds to
+  // some names ("Tap banner for info!"): whole sentences, so the page's name
+  // ends where one of ours does.
+  const sameName = (data, web) =>
+    [web, ...web.split(' - ').slice(1).map((_, i, parts) => parts.slice(i).join(' - '))].some(
+      (own) => own === data || (/[!?.]$/.test(own) && data.startsWith(`${own} `))
+    );
   for (const w of webEvents) {
     const e = ours.get(w.id);
     if (!e) pending.push({ id: w.id, name: w.name, start: w.start, end: w.end });
