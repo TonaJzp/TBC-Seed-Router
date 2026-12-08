@@ -19,8 +19,10 @@ import { fileURLToPath } from 'url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LABEL = 'vigilancia';
 const TITLE = 'Vigilancia: hay algo que revisar';
-// godfat being down for a while is not our problem; for longer it is.
-const UNVERIFIED_DAYS = 3;
+// godfat being down for a while is not our problem; for longer it is. Since
+// 2026-12-06 godfat blocks GitHub's runners and the check is done by hand
+// every 15 days (lib/manual-check.js): the email on day 16 is the reminder.
+const UNVERIFIED_DAYS = 15;
 // A failed download or deploy keeps the previous data online, still correct:
 // GitLab or Pages failing for a day fixes itself the next day. The site's data
 // this many days old is no longer a hiccup.
@@ -103,7 +105,9 @@ function findProblems(env, build, verify, now = new Date(), published = null) {
     if (!lastOk || now - lastOk > UNVERIFIED_DAYS * 86_400_000) {
       problems.push(
         `### No se puede comprobar contra bc.godfat.org\n` +
-          `Última comprobación correcta: ${lastOk ? lastOk.toISOString().slice(0, 10) : 'ninguna'}.\n\n- ${verify?.error || 'La comprobación no llegó a ejecutarse.'}`
+          `Última comprobación correcta: ${lastOk ? lastOk.toISOString().slice(0, 10) : 'ninguna'}. ` +
+          `Toca la comprobación manual (cada ${UNVERIFIED_DAYS} días): \`node scripts/verify-godfat.js --manual\` ` +
+          `desde un equipo al que godfat deje entrar, y subir \`checks/manual-check.json\` a main.\n\n- ${verify?.error || 'La comprobación no llegó a ejecutarse.'}`
       );
     }
   }

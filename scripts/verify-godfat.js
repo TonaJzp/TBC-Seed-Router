@@ -5,11 +5,13 @@
 // with what the app computes from godfat's open data. Nothing is assumed: any
 // difference is reported.
 //
-//   node scripts/verify-godfat.js [--seed N] [--rolls 300] [--previous <status.json URL>]
+//   node scripts/verify-godfat.js [--seed N] [--rolls 300] [--previous <status.json URL>] [--manual]
 //
 // Writes public/data/status.json (shown by the site) and
-// .cache/verify-report.json (used by the notifier). Exit code: 0 everything
-// matches, 1 differences found, 2 godfat could not be read.
+// .cache/verify-report.json (used by the notifier). With --manual (the check
+// by hand, see lib/manual-check.js) a full match is also recorded in
+// checks/manual-check.json. Exit code: 0 everything matches, 1 differences
+// found, 2 godfat could not be read.
 
 import fs from 'fs';
 import path from 'path';
@@ -18,6 +20,7 @@ import { buildEvents } from '../public/core/gacha.js';
 import { Simulator } from '../public/core/simulator.js';
 import { parseEventList, parseTable, organize, pageUrl, fetchDocument } from './lib/godfat-html.js';
 import { USER_AGENT } from './lib/identity.js';
+import { MANUAL_CHECK, readManualCheck, lastOkOf } from './lib/manual-check.js';
 import { Differences, compareList, trackPending, compareBanner, compareEdgeReroll, aboveOf } from './lib/compare.js';
 import { godfatLink, GODFAT_MAX_ROWS } from '../public/core/godfat-link.js';
 
@@ -96,12 +99,18 @@ async function main() {
     banners,
     cells,
     dataCommit: data.source.commit,
-    lastOk: result === 'ok' ? checkedAt : previous?.lastOk ?? null,
+    lastOk: lastOkOf(result, checkedAt, previous, readManualCheck()),
     problems: diff.list.map((d) => ({ kind: d.kind, count: d.count })),
     // Banners godfat lists and its open data does not have yet (the site says so).
     pending,
   };
   fs.writeFileSync(STATUS, JSON.stringify(status));
+  if (process.argv.includes('--manual') && result === 'ok') {
+    fs.mkdirSync(path.dirname(MANUAL_CHECK), { recursive: true });
+    const record = { checkedAt, seed, rolls, banners, cells, dataCommit: data.source.commit };
+    fs.writeFileSync(MANUAL_CHECK, `${JSON.stringify(record, null, 2)}\n`);
+    console.log(`Comprobación manual guardada en ${path.relative(ROOT, MANUAL_CHECK)}: súbela a main para que cuente.`);
+  }
   fs.mkdirSync(path.dirname(REPORT), { recursive: true });
   fs.writeFileSync(REPORT, JSON.stringify({ ...status, error, differences: diff.list }, null, 2));
 

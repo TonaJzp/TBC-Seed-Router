@@ -361,7 +361,8 @@ dato tuyo aparte de la semilla.
 **¿Es seguro al 100 %?**
 Si tu semilla y el último gato (`last`) son correctos y haces los pasos tal cual, lo que sale es lo
 que indica el plan: la app calcula las tablas con el mismo algoritmo que godfat y se comprueba contra
-godfat cada día. Aun así, comprueba cada paso en godfat antes de gastar; para eso está el enlace.
+godfat como mucho cada 15 días. Aun así, comprueba cada paso en godfat antes de gastar; para eso está
+el enlace.
 
 **¿Por qué la ruta tira en un banner que no tiene el gato que quiero?**
 Porque tirar ahí es la forma más barata de mover tu semilla hasta la casilla buena, o de provocar un
@@ -434,6 +435,9 @@ Una tarea automática de GitHub hace esto **cada día**:
    nuevos unas horas antes de que lleguen a los datos abiertos de godfat: la web lo dice (esos
    banners aún no entran en las rutas), y solo se avisa al dueño si siguen faltando 2 días después o
    si el banner empieza ya.
+   Desde diciembre de 2026, bc.godfat.org no deja entrar a los servidores de GitHub. Por eso esta
+   comparación se hace a mano cada 15 días, con el mismo script, desde un equipo al que godfat sí deja
+   entrar. La tarea diaria cuenta esa comprobación y avisa al dueño si pasan más de 15 días sin hacerla.
 5. Publica la web con los datos nuevos. Cada script y estilo lleva la versión publicada en su
    dirección, para que nadie mezcle archivos de dos versiones justo después de publicar.
 6. Si algo falla, no coincide o falta el icono de algún gato de los banners, **abre una incidencia en
@@ -443,7 +447,7 @@ Una tarea automática de GitHub hace esto **cada día**:
 
 Si un día no se puede publicar, la web sigue funcionando con los datos del día anterior y avisa si
 tienen más de 3 días. Al pie de la página verás de qué fecha son los datos y cuándo se comprobaron
-por última vez contra godfat.
+por última vez contra godfat. Si esa comprobación tiene más de 20 días, la web también lo avisa.
 
 ---
 

@@ -13,7 +13,9 @@ const picker = new TargetPicker($('#picker'));
 const mascot = initMascot($('#mascot'));
 const DAY_MS = 86_400_000;
 const STALE_DATA_DAYS = 3; // the data is rebuilt every day
-const UNVERIFIED_DAYS = 4; // and checked against godfat every day
+// Checked against godfat by hand every 15 days (godfat blocks GitHub's daily
+// run since 2026-12-06), with 5 days of slack before visitors are warned.
+const UNVERIFIED_DAYS = 20;
 
 let gachaData = null; // banner data (data/gacha.json), loaded at start
 let dataFailed = false; // it could not be loaded: the error says why

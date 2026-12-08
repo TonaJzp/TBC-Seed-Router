@@ -12,6 +12,7 @@ import { transform, eventHours } from '../scripts/lib/godfat-data.js';
 import { buildIcons, missingIcons, iconUrls } from '../scripts/lib/wiki-icons.js';
 import { findProblems, signature } from '../scripts/notify.js';
 import { Differences, compareList, trackPending } from '../scripts/lib/compare.js';
+import { lastOkOf } from '../scripts/lib/manual-check.js';
 
 const fixtureHtml = fs.readFileSync(new URL('./fixtures/godfat-table.html', import.meta.url), 'utf8');
 
@@ -347,12 +348,29 @@ test('the same problem on another day, with another seed, is not a new email', (
   assert.notEqual(signature(day(5)), signature(withTests), 'a new kind of problem is');
 });
 
-test('godfat being briefly unreachable is tolerated; for days, it is reported', () => {
-  const recent = { result: 'unreachable', lastOk: '2026-10-09T05:00:00Z', error: 'HTTP 502' };
+// Since 2026-12-06 godfat blocks GitHub's runners (HTTP 403): the check is
+// done by hand every 15 days, and the email on day 16 is the reminder.
+test('godfat unreachable is tolerated while the manual check is in date; after 15 days, it is reported', () => {
+  const recent = { result: 'unreachable', lastOk: '2026-09-25T07:00:00Z', error: 'HTTP 403' };
   assert.deepEqual(findProblems(ok, { ok: true, warnings: [] }, recent, now), []);
-  const old = { result: 'unreachable', lastOk: '2026-10-05T05:00:00Z', error: 'HTTP 502' };
-  assert.match(findProblems(ok, { ok: true, warnings: [] }, old, now).join(), /No se puede comprobar.*2026-10-05.*HTTP 502/s);
+  const old = { result: 'unreachable', lastOk: '2026-09-23T05:00:00Z', error: 'HTTP 403' };
+  const report = findProblems(ok, { ok: true, warnings: [] }, old, now).join();
+  assert.match(report, /No se puede comprobar.*2026-09-23.*HTTP 403/s);
+  assert.match(report, /comprobación manual/);
   assert.match(findProblems(ok, { ok: true, warnings: [] }, null, now).join(), /no llegó a ejecutarse/);
+});
+
+test('the last correct check is the newest one, from the daily run or by hand', () => {
+  const at = '2026-12-08T19:00:00.000Z';
+  const manual = { checkedAt: '2026-12-01T10:00:00.000Z' };
+  assert.equal(lastOkOf('ok', at, { lastOk: '2026-11-30T00:00:00Z' }, manual), at);
+  assert.equal(lastOkOf('unreachable', at, { lastOk: '2026-11-30T00:00:00Z' }, manual), manual.checkedAt);
+  assert.equal(lastOkOf('unreachable', at, { lastOk: '2026-12-05T14:31:04.042Z' }, manual), '2026-12-05T14:31:04.042Z');
+  assert.equal(lastOkOf('unreachable', at, null, manual), manual.checkedAt);
+  assert.equal(lastOkOf('unreachable', at, { lastOk: '2026-12-05T14:31:04.042Z' }, null), '2026-12-05T14:31:04.042Z');
+  assert.equal(lastOkOf('unreachable', at, null, null), null);
+  // A mismatch has its own notice on the site; lastOk still says when it last matched.
+  assert.equal(lastOkOf('mismatch', at, { lastOk: '2026-12-05T14:31:04.042Z' }, { checkedAt: '2026-12-07T00:00:00Z' }), '2026-12-07T00:00:00Z');
 });
 
 // The real case of 2026-10-16: godfat's page listed banners its open data
