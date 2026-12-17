@@ -6,7 +6,12 @@
  * effect where it happens. Pasting a comma/line separated list adds every
  * name it recognises. The selection is mirrored as a JSON array in a hidden
  * form input.
+ *
+ * Cats that never come out of a capsule are listed too, greyed and with the
+ * reason under the name, so a search for them finds them; they can't be chosen.
  */
+import { noRollReason } from './core/no-roll.js';
+
 export class TargetPicker {
   static MAX_OPTIONS = 60;
   static RARITY = { normal: 'Normal', special: 'Especial', rare: 'Rare', super: 'Super', uber: 'Uber', legendary: 'Legend' };
@@ -92,6 +97,11 @@ export class TargetPicker {
     return `<span class="rarity ${cat.rarity}">${TargetPicker.RARITY[cat.rarity] || ''}</span>`;
   }
 
+  /** A cat that can come out of a capsule, and so can be chosen. */
+  static rollable(cat) {
+    return !!cat && cat.gacha !== false;
+  }
+
   static norm(s) {
     return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   }
@@ -122,7 +132,7 @@ export class TargetPicker {
     this.selected = [];
     for (const entry of saved) {
       const cat = this.find(String(entry));
-      if (cat) this.add(cat.key);
+      if (TargetPicker.rollable(cat)) this.add(cat.key);
     }
     this.sync();
     // A list opened (or text typed) while loading gets its cats now.
@@ -144,7 +154,7 @@ export class TargetPicker {
   /** Adds a cat by name (e.g. a legendary suggested by the results). */
   addByName(name) {
     const cat = this.find(name);
-    if (!cat) return false;
+    if (!TargetPicker.rollable(cat)) return false;
     this.add(cat.key);
     this.sync();
     return true;
@@ -200,13 +210,15 @@ export class TargetPicker {
     const rows = results.slice(0, TargetPicker.MAX_OPTIONS).map((r, i) => {
       const c = r.cat;
       const img = TargetPicker.icon(c);
-      const notes = [
-        r.via && `también «${TargetPicker.esc(r.via)}»`,
-        c.gacha === false && 'no sale en el gacha',
-      ].filter(Boolean);
-      const alias = notes.length ? `<small>${notes.join(' · ')}</small>` : '';
+      const via = r.via ? `<small>también «${TargetPicker.esc(r.via)}»</small>` : '';
+      if (!TargetPicker.rollable(c)) {
+        // Greyed, without a box to tick, and the reason under the name.
+        return `<li role="option" id="picker-opt-${i}" data-i="${i}" class="r-${c.rarity} no-roll" aria-selected="false" aria-disabled="true">
+        <span class="opt-check" aria-hidden="true"></span>${img}<span class="opt-name">${TargetPicker.esc(c.label)}${via}<small class="no-roll-why">${TargetPicker.esc(noRollReason(c))}</small></span>${TargetPicker.rarity(c)}
+      </li>`;
+      }
       return `<li role="option" id="picker-opt-${i}" data-i="${i}" class="r-${c.rarity}" aria-selected="${chosen.has(c.key)}">
-        <span class="opt-check" aria-hidden="true"></span>${img}<span class="opt-name">${TargetPicker.esc(c.label)}${alias}</span>${TargetPicker.rarity(c)}
+        <span class="opt-check" aria-hidden="true"></span>${img}<span class="opt-name">${TargetPicker.esc(c.label)}${via}</span>${TargetPicker.rarity(c)}
       </li>`;
     });
     const more = results.length - this.options.length;
@@ -279,12 +291,18 @@ export class TargetPicker {
     if (!/[,\n]/.test(text)) return;
     e.preventDefault();
     const missing = [];
+    const noRoll = [];
     for (const part of text.split(/[,\n]/).map((s) => s.trim()).filter(Boolean)) {
       const cat = this.find(part);
-      if (cat) this.add(cat.key);
+      if (TargetPicker.rollable(cat)) this.add(cat.key);
+      else if (cat) noRoll.push(cat.label);
       else missing.push(part);
     }
-    this.sync(missing.length ? `No reconocidos: ${missing.join(', ')}` : '');
+    const message = [
+      noRoll.length && `No salen en las tiradas: ${noRoll.join(', ')}`,
+      missing.length && `No reconocidos: ${missing.join(', ')}`,
+    ].filter(Boolean);
+    this.sync(message.join(' · '));
     this.open();
   }
 
@@ -295,7 +313,7 @@ export class TargetPicker {
    * selection handles, so it is left alone there).
    */
   toggle(cat) {
-    if (!cat) return;
+    if (!TargetPicker.rollable(cat)) return;
     if (this.selected.includes(cat.key)) this.selected = this.selected.filter((k) => k !== cat.key);
     else this.add(cat.key);
     this.sync();

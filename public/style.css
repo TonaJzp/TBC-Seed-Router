@@ -429,6 +429,20 @@ input.invalid, textarea.invalid { border-color: var(--bad); }
 }
 .opt-name { flex: 1; min-width: 0; }
 .opt-name small { display: block; color: var(--ink-3); font-size: 11px; }
+/* Cats that never come out of a capsule: shown so a search finds them, but
+   greyed, without a box to tick, and with the reason under the name. */
+.picker-list [role="option"].no-roll { align-items: flex-start; cursor: default; color: var(--ink-2); }
+.picker-list .no-roll .opt-check { visibility: hidden; }
+.picker-list .no-roll .cat-icon { opacity: 0.55; filter: grayscale(1); }
+.picker-list .no-roll .opt-check,
+.picker-list .no-roll .rarity { margin-top: 6px; }
+.picker-list .no-roll .opt-name { padding: 2px 0; }
+.picker-list .no-roll .no-roll-why { margin-top: 1px; line-height: 1.35; text-wrap: pretty; }
+.picker-list [role="option"].no-roll.active { background: var(--panel); border-left-color: var(--line-2); }
+@media (hover: hover) {
+  .picker-list [role="option"].no-roll:hover { background: transparent; }
+  .picker-list [role="option"].no-roll.active:hover { background: var(--panel); }
+}
 .picker-empty { padding: 6px 10px; font-size: 12px; color: var(--ink-3); }
 
 /* Cat icons: square boxes, the picture itself is rounded. */

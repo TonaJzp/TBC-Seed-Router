@@ -28,6 +28,8 @@ const OUT = path.join(ROOT, 'public', 'data', 'gacha.json');
 const ICONS_OUT = path.join(ROOT, 'public', 'icons');
 const CACHE = path.join(ROOT, '.cache');
 const REPORT = path.join(CACHE, 'build-report.json');
+// How to get each cat that never comes out of a capsule (from the wiki, by hand).
+const HOW_TO_GET = path.join(ROOT, 'scripts', 'data', 'how-to-get.json');
 const GITLAB_API = 'https://gitlab.com/api/v4/projects/godfat%2Fbattle-cats-rolls/repository';
 const GODFAT_BRANCH = 'master';
 
@@ -127,7 +129,8 @@ async function main() {
     raw = null;
     console.error(`El archivo de godfat no es YAML válido: ${err.message}`);
   }
-  const { data, errors, warnings, notes = [] } = raw ? transform(raw, { today, source, hours }) : { data: null, errors: ['El archivo de godfat no es YAML válido.'], warnings: [] };
+  const howToGet = JSON.parse(fs.readFileSync(HOW_TO_GET, 'utf8'));
+  const { data, errors, warnings, notes = [] } = raw ? transform(raw, { today, source, hours, howToGet }) : { data: null, errors: ['El archivo de godfat no es YAML válido.'], warnings: [] };
   if (errors.length) {
     writeReport({ ok: false, errors, warnings, source });
     for (const e of errors) console.error(`Error: ${e}`);

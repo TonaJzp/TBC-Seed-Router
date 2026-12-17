@@ -103,6 +103,17 @@ test('cats outside the gacha are reported, never confused with similarly named o
   assert.deepEqual(r.unavailable.map((u) => [u.query, u.reason]), [['Cat', 'notGacha'], ['Kotaro', 'notInBanners']]);
 });
 
+test('a gacha-rarity cat the data marks as never rolled is not a gacha cat, and keeps how to get it', () => {
+  const how = 'Se regala al comprar la tirada de 11 en la Cápsula Rara durante la colaboración con River City Ransom.';
+  const catalog = catalogOf({ cats: { 875: { names: ['Ryuichi', 'Ryuichi & Ryuji'], rarity: 4, gacha: false, how }, 851: { names: ['Fuma Kotaro'], rarity: 4 } } });
+  assert.deepEqual(
+    catalog.map((c) => [c.name, c.gacha, c.how]),
+    [['Fuma Kotaro', true, null], ['Ryuichi', false, how]]
+  );
+  const r = resolveTargets(withAliases(['875'], catalog), [{ names: {} }], new Set());
+  assert.deepEqual(r.unavailable, [{ query: 'Ryuichi', reason: 'notGacha', rarity: 'uber', how }]);
+});
+
 // --- Seed, banners and the whole analysis ---------------------------------------
 
 test('the seed comes from a godfat URL (with the last cat) or a plain number', () => {

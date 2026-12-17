@@ -310,8 +310,14 @@ test('from a later start, rows behind it are ignored and the rolls to raise coun
   assert.match(item.fix, /a 230 o más/, 'rows 100 to 312, plus a margin');
 });
 
-test('a non-gacha cat is explained', () => {
+test('a non-gacha cat is explained with the same reason the picker shows', () => {
   const [item] = describeUnavailable([{ query: 'Cat', reason: 'notGacha', rarity: 'normal' }], ENV());
-  assert.match(item.headline, /Cat no sale en el gacha/);
-  assert.match(text(item), /Es un gato Normal/);
+  assert.match(item.headline, /Cat no sale en las tiradas/);
+  assert.match(text(item), /Los gatos Normales no salen en las cápsulas raras/);
+  const how = 'Se regala al comprar la tirada de 11 en la Cápsula Rara durante la colaboración con River City Ransom.';
+  const [ryuichi] = describeUnavailable([{ query: 'Ryuichi', reason: 'notGacha', rarity: 'uber', how }], ENV());
+  assert.match(ryuichi.headline, /Ryuichi no sale en las tiradas/);
+  assert.deepEqual(ryuichi.details, [how]);
+  const [unknown] = describeUnavailable([{ query: 'X', reason: 'notGacha', rarity: 'uber', how: null }], ENV());
+  assert.deepEqual(unknown.details, ['No sale en ningún banner de la versión inglesa del juego.']);
 });

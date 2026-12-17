@@ -5,8 +5,7 @@
 
 import { MAX_ROLLS } from './config.js';
 import { godfatLink as linkTo } from './godfat-link.js';
-
-const RARITY_LABEL = { normal: 'Normal', special: 'Especial' };
+import { noRollDetail } from './no-roll.js';
 
 const formatDate = (iso) => iso.split('-').reverse().join('/');
 const shortDate = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
@@ -59,10 +58,8 @@ function describeUnavailable(problems, env) {
     if (p.reason === 'notGacha') {
       items.push({
         target: name,
-        headline: `${name} no sale en el gacha.`,
-        details: [
-          `Es un gato ${RARITY_LABEL[p.rarity] || 'que no es de gacha'}: este tipo de gatos no sale en las cápsulas raras, se consigue de otras formas (por ejemplo, en la tienda, en niveles o en eventos).`,
-        ],
+        headline: `${name} no sale en las tiradas.`,
+        details: [noRollDetail(p)],
         fix: 'Quítalo de los objetivos: ningún plan de tiros puede conseguirlo.',
         links: [],
       });

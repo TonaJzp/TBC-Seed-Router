@@ -1,0 +1,478 @@
+{
+  "54": {
+    "name": "Evangelist Cat",
+    "how": "No se puede conseguir en esta versión del juego: hoy solo está disponible en The Battle Cats Unite!."
+  },
+  "61": {
+    "name": "Bronze Cat",
+    "how": "Se consigue superando el nivel «Heaven of Darkness»."
+  },
+  "64": {
+    "name": "Sports Day Cat",
+    "how": "Se consigue superando cualquier nivel de «Autumn = Sports Day!»."
+  },
+  "70": {
+    "name": "Sleeping Beauty Punt",
+    "how": "Se conseguía superando cualquier nivel de «Alluring Princess», en la colaboración con Princess Punt Sweets."
+  },
+  "71": {
+    "name": "Salaryman Cat",
+    "how": "Se consigue superando cualquier nivel de «Loving Labor»."
+  },
+  "75": {
+    "name": "Reindeer Fish Cat",
+    "how": "Se consigue superando cualquier nivel de «Jingle Cat Bell»."
+  },
+  "78": {
+    "name": "Droid Cat",
+    "how": "Sale como premio en los niveles de la colaboración con Google Android."
+  },
+  "79": {
+    "name": "Space Cat",
+    "how": "Se consigue superando el nivel «Attack On R-Cyclone»."
+  },
+  "80": {
+    "name": "Adult Cat",
+    "how": "Se consigue superando cualquier nivel de «Happy New Year?»."
+  },
+  "81": {
+    "name": "Evil Cat",
+    "how": "Puede salir, con cierta probabilidad, al superar cualquier nivel de «Ritual Happiness»."
+  },
+  "82": {
+    "name": "Doll Cats",
+    "how": "Se consigue superando cualquier nivel de «Bears be Bare»."
+  },
+  "89": {
+    "name": "Rope Jump Cat",
+    "how": "Se consigue superando el nivel «Attack on W-Cyclone»."
+  },
+  "92": {
+    "name": "Crazed Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Cat»."
+  },
+  "93": {
+    "name": "Crazed Tank Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Tank»."
+  },
+  "94": {
+    "name": "Crazed Axe Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Axe»."
+  },
+  "95": {
+    "name": "Crazed Gross Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Gross»."
+  },
+  "96": {
+    "name": "Crazed Cow Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Cow»."
+  },
+  "97": {
+    "name": "Crazed Bird Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Bird»."
+  },
+  "98": {
+    "name": "Crazed Fish Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Fish»."
+  },
+  "99": {
+    "name": "Crazed Lizard Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Lizard»."
+  },
+  "100": {
+    "name": "Crazed Titan Cat",
+    "how": "Se consigue superando el nivel de evento «The Crazed Titan»."
+  },
+  "101": {
+    "name": "Maiden Cat",
+    "how": "Se consigue superando cualquier nivel de «Teacher! It's Spring!»."
+  },
+  "105": {
+    "name": "Koi Cat",
+    "how": "Se consigue superando cualquier nivel de «Love is Sickness»."
+  },
+  "110": {
+    "name": "Madam Bride",
+    "how": "Se consigue superando cualquier nivel de «The Forbidden Bride»."
+  },
+  "123": {
+    "name": "Vacation Queen",
+    "how": "Se consigue superando cualquier nivel de «Never Summer!»."
+  },
+  "127": {
+    "name": "Clockwork Cat",
+    "how": "Se consigue superando el nivel «Oncoming Maelstrom»."
+  },
+  "129": {
+    "name": "Vengeful Cat",
+    "how": "Se consigue superando cualquier nivel de «Ghostly Houseguests»."
+  },
+  "133": {
+    "name": "Kung Fu Cat X",
+    "how": "Se consigue superando cualquier nivel de «Old Guys About Town»."
+  },
+  "155": {
+    "name": "Hoop Cat",
+    "how": "Se consigue superando el nivel «Attack on Titanium»."
+  },
+  "177": {
+    "name": "Marshmallow Cat",
+    "how": "Se consigue superando cualquier nivel del evento «War on Valentines»."
+  },
+  "180": {
+    "name": "Takuya ＆ Yuki",
+    "how": "Sale como premio en los niveles de la colaboración con Shoumetsu Toshi."
+  },
+  "184": {
+    "name": "Cat Kart R",
+    "how": "Se consigue superando cualquier nivel de «The Battle Cats POP!»."
+  },
+  "202": {
+    "name": "Drumcorps Cat",
+    "how": "Se consigue superando el nivel «Dimension of Despair»."
+  },
+  "215": {
+    "name": "HYAKUTARO",
+    "how": "Se consigue superando cualquier nivel de «Metal Slug Defense» o «Super Metal Slug Defense», en la colaboración con Metal Slug."
+  },
+  "228": {
+    "name": "Pumpcat",
+    "how": "Se consigue superando cualquier nivel de «#02 Sugar Struggle»."
+  },
+  "245": {
+    "name": "A Gift of Cats",
+    "how": "Puede salir, con cierta probabilidad, al superar cualquier nivel de «Night 1: Santa Claws at Work»."
+  },
+  "261": {
+    "name": "Catway",
+    "how": "Se consigue superando el nivel «Clionel Ascendant»."
+  },
+  "268": {
+    "name": "Catornado",
+    "how": "Se consigue superando el nivel «Oncoming Storm»."
+  },
+  "274": {
+    "name": "Cheerleader Cat",
+    "how": "Se consigue superando el nivel «Unholy Tempest»."
+  },
+  "278": {
+    "name": "Funghi",
+    "how": "Se consigue superando cualquier nivel de «A Fungal Challenge», en la colaboración con Neo Mushroom Garden."
+  },
+  "283": {
+    "name": "Awa-Odori Cat",
+    "how": "Se consigue superando cualquier nivel de «Summer Diary»."
+  },
+  "285": {
+    "name": "Express Cat",
+    "how": "Se consigue superando el nivel «Realm of Carnage»."
+  },
+  "288": {
+    "name": "Little Leaguer Cat",
+    "how": "Se consigue superando el nivel «Queen's Coronation»."
+  },
+  "300": {
+    "name": "Li'l Madoka",
+    "how": "Se consigue superando cualquier nivel de «Be a Magical Girl», en la colaboración con Puella Magi Madoka Magica."
+  },
+  "302": {
+    "name": "Kyubey Cat",
+    "how": "Se consigue superando cualquier nivel de «Be a Magical Girl II», en la colaboración con Puella Magi Madoka Magica."
+  },
+  "304": {
+    "name": "Food Stall Cat",
+    "how": "Se consigue superando cualquier nivel del evento «A Cultured Festival»."
+  },
+  "316": {
+    "name": "PIKOTARO",
+    "how": "Se consigue superando el nivel de la colaboración con Pikotaro."
+  },
+  "320": {
+    "name": "Killer Cat",
+    "how": "Se consigue superando los niveles 1, 3, 5 o 7 de «Horde of Cats»."
+  },
+  "325": {
+    "name": "Curling Cat",
+    "how": "Se consigue superando el nivel «Parade of the Dead»."
+  },
+  "330": {
+    "name": "Eggy Cat",
+    "how": "Se consigue superando cualquier nivel de «Spring Sprang Sprung»."
+  },
+  "341": {
+    "name": "Redhead Yuki Cat",
+    "how": "Se conseguía superando cualquier nivel de «The Lost World», en la colaboración con Shoumetsu Toshi."
+  },
+  "344": {
+    "name": "Slug Jockey Cat",
+    "how": "Puede salir, con cierta probabilidad, al superar cualquier nivel de «Sliming to Victory»."
+  },
+  "374": {
+    "name": "Li'l Shirou",
+    "how": "Se consigue superando cualquier nivel de la colaboración con Fate/Stay Night: Heaven's Feel."
+  },
+  "380": {
+    "name": "Volley Cat",
+    "how": "Se consigue superando el nivel «The 2nd Dimension»."
+  },
+  "383": {
+    "name": "Glass Cat",
+    "how": "Se consigue superando el nivel «King Wahwah's Revenge»."
+  },
+  "386": {
+    "name": "Akio Yabe",
+    "how": "Se consigue superando cualquier nivel de «Sophomore Summer», en la colaboración con Power Pro Baseball."
+  },
+  "387": {
+    "name": "Sairi Nijitani",
+    "how": "Se consigue superando los niveles «Date Chance: Sairi», en la colaboración con Power Pro Baseball."
+  },
+  "388": {
+    "name": "Misaki Konno",
+    "how": "Sale como premio en los niveles «Date Chance: Misaki», en la colaboración con Power Pro Baseball."
+  },
+  "389": {
+    "name": "Ren Katagiri",
+    "how": "Sale como premio en los niveles «Date Chance: Ren», en la colaboración con Power Pro Baseball."
+  },
+  "390": {
+    "name": "Karin Nekozuka",
+    "how": "Sale como premio en los niveles «Date Chance: Karin», en la colaboración con Power Pro Baseball."
+  },
+  "400": {
+    "name": "Mentori",
+    "how": "Sale como premio en cualquier nivel de «Mentori's Masterplan», en la colaboración con Mentori."
+  },
+  "403": {
+    "name": "Shinji & Cat",
+    "how": "Se consigue superando cualquier nivel de «Evangelion Activates!», en la colaboración con Neon Genesis Evangelion."
+  },
+  "405": {
+    "name": "Giraffe Unit-01",
+    "how": "Se consigue superando cualquier nivel de «The 9th Angel Strikes!», en la colaboración con Neon Genesis Evangelion."
+  },
+  "420": {
+    "name": "Pokota",
+    "how": "Es el premio por superar «Rabbit's Mischief» con 5.000 puntos o más, en la colaboración con LINE Pokopang!."
+  },
+  "421": {
+    "name": "Ovis",
+    "how": "Es el premio por superar «Sheep's Bravado» con 4.500 puntos o más, en la colaboración con LINE Pokopang!."
+  },
+  "422": {
+    "name": "Coco",
+    "how": "Es el premio por superar «Bear's Bashfulness» con 4.500 puntos o más, en la colaboración con LINE Pokopang!."
+  },
+  "433": {
+    "name": "Betakkuma",
+    "how": "Sale como premio en cualquier nivel de «Groove Like A Bear», en la colaboración con Betakkuma."
+  },
+  "443": {
+    "name": "Lone Cat and Kitten",
+    "how": "Se consigue superando el nivel «Deeply Dreaming»."
+  },
+  "453": {
+    "name": "Primordial Cat",
+    "how": "Se consigue superando el nivel «Typhoon Nemo»."
+  },
+  "474": {
+    "name": "Prince Yamato",
+    "how": "Se consigue superando cualquier nivel de «Spirit War», en la colaboración con Bikkuriman."
+  },
+  "484": {
+    "name": "Kano ＆ Souma",
+    "how": "Se consigue superando cualquier nivel de «The World Beyond», en la colaboración con Shoumetsu Toshi."
+  },
+  "502": {
+    "name": "Cat Bros",
+    "how": "Se consigue superando cualquier nivel de «The Battle Cats Unite!»."
+  },
+  "508": {
+    "name": "Mightycat",
+    "how": "Se consigue superando el nivel Advent «Blue Impact»."
+  },
+  "509": {
+    "name": "Ryu Cat",
+    "how": "Sale como premio en los niveles de la colaboración con Street Fighter."
+  },
+  "519": {
+    "name": "Akuma Giraffe",
+    "how": "Sale como premio en los niveles de la colaboración con Street Fighter."
+  },
+  "522": {
+    "name": "Medusa Cat",
+    "how": "Se consigue superando el nivel Advent «Courts of Torment»."
+  },
+  "528": {
+    "name": "Slime Cat",
+    "how": "Se consigue superando el nivel Advent «The Old Queen»."
+  },
+  "529": {
+    "name": "Cossack Cat",
+    "how": "Se consigue superando el nivel Advent «Papuu's Paradise»."
+  },
+  "532": {
+    "name": "Teacher BearCat",
+    "how": "Se consigue superando el nivel Advent «Bottom of the Swamp»."
+  },
+  "539": {
+    "name": "Miku Cat",
+    "how": "Se consigue superando cualquier nivel de «Hatsune Miku», en la colaboración con Hatsune Miku."
+  },
+  "540": {
+    "name": "Rugby Cat",
+    "how": "Se consigue superando el nivel Advent «Wanwan's Glory»."
+  },
+  "546": {
+    "name": "Phantom Cat",
+    "how": "Se consigue superando el nivel Advent «Z-Onel Rises!»."
+  },
+  "554": {
+    "name": "Bakery Cat",
+    "how": "Se consigue superando el nivel Advent «First Errand»."
+  },
+  "582": {
+    "name": "Stone Cat",
+    "how": "Se consigue superando el nivel Advent «Prelude to Ruin»."
+  },
+  "605": {
+    "name": "Ranma Cat (M)",
+    "how": "Se consigue superando cualquier nivel de «Rumble in the Tendo Dojo», en la colaboración con Ranma 1/2."
+  },
+  "612": {
+    "name": "Godzilla Cat",
+    "how": "Se conseguía superando cualquier nivel de «Godzilla vs Cats», en la colaboración con Godzilla."
+  },
+  "622": {
+    "name": "Aku Researcher",
+    "how": "Puede salir, con un 30 % de probabilidad, al superar «Wrath of Hell»."
+  },
+  "624": {
+    "name": "Pied Piper Cat",
+    "how": "Se consigue superando el nivel Advent «Temptation's Symphony»."
+  },
+  "625": {
+    "name": "Kunio-kun",
+    "how": "Se regala al comprar la tirada de 11 en la Cápsula Rara durante la colaboración con River City Ransom."
+  },
+  "631": {
+    "name": "Calligraphy Cat",
+    "how": "Se consigue superando el nivel Advent «Rashomon»."
+  },
+  "659": {
+    "name": "Ancient Egg: N101",
+    "how": "Se consigue en los Catnip Challenges al completar 5 niveles de Behemoth Culling por primera vez."
+  },
+  "660": {
+    "name": "Ancient Egg: N102",
+    "how": "Se consigue en los Catnip Challenges al completar 10 niveles de Behemoth Culling por primera vez."
+  },
+  "664": {
+    "name": "Ancient Egg: N103",
+    "how": "Se consigue en los Catnip Challenges al completar 15 niveles de Behemoth Culling por primera vez."
+  },
+  "665": {
+    "name": "Ancient Egg: N104",
+    "how": "Se consigue en los Catnip Challenges al completar 20 niveles de Behemoth Culling por primera vez."
+  },
+  "676": {
+    "name": "Ancient Egg: N105",
+    "how": "Se consigue en los Catnip Challenges al completar 25 niveles de Behemoth Culling por primera vez."
+  },
+  "677": {
+    "name": "Ancient Egg: N106",
+    "how": "Se consigue en los Catnip Challenges al completar 30 niveles de Behemoth Culling por primera vez."
+  },
+  "678": {
+    "name": "Osamu Mikumo & Cat",
+    "how": "Se consigue superando cualquier nivel de «Battle! Tamakoma Second's Leader», en la colaboración con World Trigger."
+  },
+  "679": {
+    "name": "Yuma Kuga & Cat",
+    "how": "Se consigue superando cualquier nivel de «Battle! Tamakoma Second's Ace», en la colaboración con World Trigger."
+  },
+  "696": {
+    "name": "Killer Tank Cat",
+    "how": "Se consigue superando los niveles 2, 4 o 9 de «Horde of Cats»."
+  },
+  "698": {
+    "name": "Ancient Egg: N107",
+    "how": "Se consigue en los Catnip Challenges al completar 35 niveles de Behemoth Culling por primera vez."
+  },
+  "707": {
+    "name": "Ancient Egg: N108",
+    "how": "Se consigue en los Catnip Challenges al completar 40 niveles de Behemoth Culling por primera vez."
+  },
+  "708": {
+    "name": "Ancient Egg: N109",
+    "how": "Se consigue en los Catnip Challenges al completar 45 niveles de Behemoth Culling por primera vez."
+  },
+  "709": {
+    "name": "Jetpack Cat",
+    "how": "Se consigue superando el nivel Advent «Reign of the Tyrant»."
+  },
+  "717": {
+    "name": "Ancient Egg: N111",
+    "how": "Se consigue en los Catnip Challenges al completar 55 niveles de Behemoth Culling por primera vez."
+  },
+  "718": {
+    "name": "Ancient Egg: N110",
+    "how": "Se consigue en los Catnip Challenges al completar 50 niveles de Behemoth Culling por primera vez."
+  },
+  "719": {
+    "name": "Maize Cat",
+    "how": "Se consigue superando el nivel «Invasion of the Swamplord»."
+  },
+  "722": {
+    "name": "High School Kingpin Riki",
+    "how": "Se regala al comprar la tirada de 11 en la Cápsula Rara durante la colaboración con River City Ransom."
+  },
+  "725": {
+    "name": "Ancient Egg: N112",
+    "how": "Se consigue en los Catnip Challenges al completar 60 niveles de Behemoth Culling por primera vez."
+  },
+  "744": {
+    "name": "Madhead",
+    "how": "Se consigue superando cualquier nivel de «Battle with Madhead!», en la colaboración con Tower of Saviors."
+  },
+  "753": {
+    "name": "Kenshin Cat",
+    "how": "Se consigue superando cualquier nivel de «Rurouni Kenshin», en la colaboración con Rurouni Kenshin."
+  },
+  "781": {
+    "name": "Bowler Cat",
+    "how": "Se consigue superando el nivel Advent «Hunt for the Xenobeast»."
+  },
+  "786": {
+    "name": "Killer Gross Cat",
+    "how": "Se consigue superando los niveles 6, 8 o 10 de «Horde of Cats»."
+  },
+  "808": {
+    "name": "Sonic Cat",
+    "how": "Se consigue superando cualquier nivel de «Green Hill Zone», en la colaboración con Sonic the Hedgehog."
+  },
+  "820": {
+    "name": "Carpenter Cat",
+    "how": "Se consigue superando el nivel Great Advent «Jumbo Invasion»."
+  },
+  "837": {
+    "name": "Giga-Nyan Rex",
+    "how": "Se consigue en los Catnip Challenges durante el evento del 13.º aniversario."
+  },
+  "849": {
+    "name": "Tanjiro Cat",
+    "how": "Se consigue superando cualquier nivel de «Demon Slayer Corps Final Selection», en la colaboración con Demon Slayer: Kimetsu no Yaiba."
+  },
+  "852": {
+    "name": "Paperboy Cat",
+    "how": "Se consigue superando el nivel Great Advent «Invasion of Poultrio»."
+  },
+  "853": {
+    "name": "Killer Cowbird Cat",
+    "how": "Se consigue en «Horde of Cats»."
+  },
+  "875": {
+    "name": "Ryuichi",
+    "how": "Se regala al comprar la tirada de 11 en la Cápsula Rara durante la colaboración con River City Ransom."
+  }
+}

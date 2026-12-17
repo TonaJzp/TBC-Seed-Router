@@ -140,7 +140,39 @@ test('the data file becomes compact banner data, with godfat\'s end dates', () =
   assert.deepEqual([data.events[1].startTime, data.events[1].endTime], ['11:00', '11:00']);
   assert.equal(data.events[1].ticket, 'platinum');
   assert.equal(data.events[2].guaranteed, 11);
-  assert.ok(data.cats[1] && data.cats[30] && !data.cats[31], 'gacha cats never in an English gacha are left out');
+  assert.ok(data.cats[1] && data.cats[30], 'every cat of the gacha and the Normal/Special ones');
+  assert.equal(data.cats[30].gacha, undefined);
+});
+
+test('gacha-rarity cats never in an English gacha come in as not rollable, with how to get them', () => {
+  const raw = yamlLike();
+  raw.cats[32] = { name: ['Uber Renamed'], rarity: 4 };
+  raw.cats[33] = { name: ['Uber Without Text'], rarity: 4 };
+  raw.cats[34] = { name: ['734_1'], rarity: 4 };
+  raw.cats[35] = { name: ['ネコチーター'], rarity: 4 };
+  const howToGet = {
+    31: { name: 'Uber Never In Gacha', how: 'Se regala al comprar la tirada de 11.' },
+    32: { name: 'Another Uber', how: 'Texto de otro gato.' },
+  };
+  const { data, warnings, notes } = transform(raw, { today: '2026-10-08', hours: eventHours(tsvLike()), howToGet });
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(data.cats[31], { names: ['Uber Never In Gacha'], rarity: 4, gacha: false, how: 'Se regala al comprar la tirada de 11.' });
+  // A text saved for another cat is never shown: the id may have changed hands.
+  assert.deepEqual(data.cats[32], { names: ['Uber Renamed'], rarity: 4, gacha: false, how: null });
+  assert.deepEqual(data.cats[33], { names: ['Uber Without Text'], rarity: 4, gacha: false, how: null });
+  assert.ok(notes.some((n) => n.includes('Uber Renamed') && n.includes('Another Uber')));
+  assert.ok(notes.some((n) => n.includes('Uber Without Text')));
+  // Without an English name the cat is not out in the English game yet.
+  assert.ok(!data.cats[34] && !data.cats[35]);
+});
+
+test('the saved reasons name the same cats as godfat', () => {
+  const howToGet = JSON.parse(fs.readFileSync(new URL('../scripts/data/how-to-get.json', import.meta.url), 'utf8'));
+  for (const [id, entry] of Object.entries(howToGet)) {
+    assert.ok(/^\d+$/.test(id), id);
+    assert.ok(entry.name && /[A-Za-z]/.test(entry.name), id);
+    assert.ok(/^\S.*\.$/.test(entry.how) && entry.how.length < 160, `${id}: ${entry.how}`);
+  }
 });
 
 test('anything unexpected in the data file is reported, never guessed', () => {

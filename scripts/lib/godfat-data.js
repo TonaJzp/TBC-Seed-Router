@@ -80,6 +80,25 @@ function eventHours(...tsvs) {
   return hours;
 }
 
+/**
+ * How to get a cat that never comes out of a capsule, from the saved texts
+ * (scripts/data/how-to-get.json), or null: the app then says only what is
+ * always true. A text saved under the id of another cat is never used.
+ */
+function howOf(id, cat, howToGet, notes) {
+  const entry = howToGet[id];
+  const name = cat.names[0];
+  if (!entry) {
+    notes.push(`Gato ${id} «${name}»: no sale en ningún gacha y falta explicar cómo se consigue (scripts/data/how-to-get.json); se usa el texto general.`);
+    return null;
+  }
+  if (entry.name !== name) {
+    notes.push(`Gato ${id}: la explicación guardada es de «${entry.name}», pero godfat lo llama «${name}»; se usa el texto general.`);
+    return null;
+  }
+  return entry.how;
+}
+
 function parseYaml(text) {
   // JSON schema: dates stay as "YYYY-MM-DD" strings.
   return loadYaml(text, { schema: JSON_SCHEMA });
@@ -91,7 +110,7 @@ function parseYaml(text) {
  * @param hours eventHours() of the game's event file, or null if it could not be read
  * @returns { data, errors, warnings, notes }
  */
-function transform(raw, { today, source = {}, hours = null }) {
+function transform(raw, { today, source = {}, hours = null, howToGet = {} }) {
   const errors = [];
   const warnings = [];
   if (!raw || typeof raw !== 'object' || !raw.cats || !raw.gacha || !raw.events) {
@@ -210,9 +229,14 @@ function transform(raw, { today, source = {}, hours = null }) {
     warnings.push(`No hay banners anunciados más allá del ${addDays(today, FRESH_DAYS)}: puede que godfat no haya publicado los datos nuevos.`);
   }
 
+  // Gacha-rarity cats never in an English gacha come from somewhere else
+  // (stages, events, the 11-draw gift of a collaboration): listed as not
+  // rollable, with how to get them. Without an English name a cat is not out
+  // in the English game yet, and nobody could search for it.
   const cats = {};
   for (const [id, c] of Object.entries(allCats)) {
     if (!GACHA_RARITIES.has(c.rarity) || everInGacha.has(id)) cats[id] = c;
+    else if (c.names.some((n) => /[A-Za-z]/.test(n))) cats[id] = { ...c, gacha: false, how: howOf(id, c, howToGet, notes) };
   }
 
   return {

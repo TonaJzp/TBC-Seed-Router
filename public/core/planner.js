@@ -162,7 +162,9 @@ function parseRequest(body, now = new Date()) {
 
 /**
  * Every cat of the data as the picker and the planner see it: the first form
- * names the cat, the other forms are alternative names.
+ * names the cat, the other forms are alternative names. `gacha` is false for
+ * Normal and Special cats and for those the data marks as never in a capsule;
+ * `how` says how those are obtained, when the data knows.
  */
 function catalogOf(data) {
   return Object.entries(data.cats)
@@ -175,7 +177,8 @@ function catalogOf(data) {
         id: Number(id),
         name,
         rarity,
-        gacha: c.rarity >= 2,
+        gacha: c.rarity >= 2 && c.gacha !== false,
+        how: c.how ?? null,
         aliases: [...new Set(names.slice(1))].filter((a) => a.toLowerCase() !== name.toLowerCase()),
       };
     })
@@ -200,7 +203,7 @@ function withAliases(queries, catalog) {
     const lower = q.toLowerCase();
     const cat = byKey.get(q) || byName.get(lower) || byAlias.get(lower);
     if (!cat) return { name: q, inCatalog: false, gacha: true, godfatId: null, aliases: [] };
-    return { name: cat.name, inCatalog: true, gacha: cat.gacha, rarity: cat.rarity, godfatId: cat.id ?? null, aliases: cat.aliases };
+    return { name: cat.name, inCatalog: true, gacha: cat.gacha, rarity: cat.rarity, how: cat.how ?? null, godfatId: cat.id ?? null, aliases: cat.aliases };
   });
 }
 
@@ -230,7 +233,7 @@ function matchIds(query, names) {
 }
 
 // Every target that can't be rolled ends up in `unavailable` with its reason:
-//   notGacha     not a gacha cat (Normal / Special)
+//   notGacha     never comes out of a capsule (Normal / Special, or never in an English gacha)
 //   unknownName  free text that matches no known cat
 //   notInBanners no banner in the date range has it
 //   notInRolls   in some banner, but not within the analysed rolls
@@ -240,9 +243,9 @@ function resolveTargets(queries, events, obtainable) {
   const unavailable = [];
   for (const query of queries) {
     const match = typeof query === 'string' ? { name: query } : query;
-    const { name: q, inCatalog = false, gacha = true, rarity = null } = match;
+    const { name: q, inCatalog = false, gacha = true, rarity = null, how = null } = match;
     if (!gacha) {
-      unavailable.push({ query: q, reason: 'notGacha', rarity });
+      unavailable.push({ query: q, reason: 'notGacha', rarity, how });
       continue;
     }
     const ids = matchIds(match, names);

@@ -89,6 +89,9 @@ Enter).
 - Si dos gatos se llaman igual, a su lado aparece la rareza para distinguirlos.
 - Puedes pegar una lista de nombres separados por comas o en líneas distintas: se añaden todos los que
   se reconozcan y se avisa de los que no.
+- Los gatos que no salen en las tiradas también aparecen, en gris y sin casilla, con el motivo debajo:
+  los Normales y Especiales, y los demás que el juego da de otra forma (niveles, eventos, o el regalo
+  de la tirada de 11 de una colaboración, como Ryuichi o Kunio-kun). No se pueden elegir.
 - No hay límite de gatos. Puedes quitar uno con la × o todos con «Quitar todos». Lo que cuesta
   analizar tu lista lo ves sobre el botón «Calcular rutas» (ver [Carga del análisis](#carga-del-análisis)).
 
@@ -267,7 +270,7 @@ puedes hacer y enlaces para comprobarlo en godfat:
 
 | Motivo | Qué se indica |
 |--------|---------------|
-| No sale en el gacha | Es un gato Normal o Especial: no se consigue tirando. |
+| No sale en las tiradas | Cómo se consigue ese gato en su lugar (no se consigue tirando). |
 | No está en los banners de tus fechas | En qué otro banner próximo sale y a qué fecha ampliar «Hasta». |
 | No sale en los tiros revisados | La primera fila donde aparece (busca hasta 1000) y cuántos tiros poner. |
 | Solo sale en casillas protegidas | Qué protección lo impide y en qué casillas sale. |
